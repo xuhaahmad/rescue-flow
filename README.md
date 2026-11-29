@@ -191,17 +191,6 @@ A dependency-free operations dashboard. Open the file in any browser; no build o
 1. Fastn: paste `rescueflow-order-intervention.js` into the workflow (Airtable + Slack managed connectors). Input: `baseId`, `tableId` (default `Orders`), `slackChannel`, and `order` fields (`orderId, customerName, customerEmail, customerPhone, orderValue, orderDate, expectedShipmentDate, orderStatus, paymentStatus, trackingNumber?, deliveryDisputed?`).
 2. Dashboard: double-click `dashboard/index.html`.
 
-## 🎬 2-minute demo script
-
-**0:00 Problem.** "A courier marks a parcel Delivered. The customer says it never arrived. Nobody notices until the complaint or chargeback."
-**0:20 Detection.** Point at the four intro cards, then the KPI row: "Every order is scored by deterministic rules in a Fastn workflow: disputed deliveries, overdue shipments, missing tracking, failed or stalled payments."
-**0:45 Discrepancy.** Tick *Delivered-but-disputed only*. Open RF-1002: "Carrier says delivered, customer says no. Critical, with the reason and a recommended action."
-**1:10 Workflow.** "In production Fastn validates the order, upserts Airtable by Order ID, and posts a Slack alert for High/Critical." Show the Airtable screenshot/board.
-**1:25 Investigation.** Set RF-1002 to *Investigating*, add a note ("Requested carrier proof of delivery"), then *Resolved*; the *Unresolved cases* KPI drops.
-**1:45 Live add.** *Evaluate order* → enter a Delivered order with "not received" ticked → it appears as Critical.
-**1:55 Close.** "Rescue Flow turns a silent delivery discrepancy into a tracked case before it becomes a complaint."
-
----
 
 ## 🔮 Future Improvements
 
