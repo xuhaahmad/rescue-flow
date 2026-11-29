@@ -4,97 +4,168 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RescueFlow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c55'/%3E%3Cpath d='M8 12l8-4 8 4v9l-8 4-8-4z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 12l8 4 8-4M16 16v9' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--line:#e3e6eb;--tx:#1b2430;--mut:#667085;--ac:#2554d4;
---crit:#b42318;--critbg:#fee4e2;--high:#b54708;--highbg:#fef0c7;--med:#8a6d00;--medbg:#fff8d6;--ok:#067647;--okbg:#d9f5e5}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx)}
-header{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:16px}
-header h1{font-size:18px;margin:0}header small{color:var(--mut)}.sp{flex:1}
-main{max-width:1280px;margin:0 auto;padding:20px 28px}
-.intro{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.intro h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.intro p{margin:0;font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;cursor:pointer}
-.kpi.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}.kpi b{font-size:26px;display:block}.kpi span{color:var(--mut);font-size:12px}
-.bar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
-button{cursor:pointer}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}button:hover{filter:brightness(.96)}
-.wrap{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{background:#fafbfc;color:var(--mut);font-weight:600}
-tbody tr{cursor:pointer}tbody tr:hover,tr.sel{background:#f2f6ff}
-.b{padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
-.Critical{background:var(--critbg);color:var(--crit)}.High{background:var(--highbg);color:var(--high)}.Medium{background:var(--medbg);color:var(--med)}.Normal{background:var(--okbg);color:var(--ok)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;position:sticky;top:12px}
-.panel h2{margin:0 0 2px;font-size:16px}.panel dl{display:grid;grid-template-columns:110px 1fr;gap:6px 8px;margin:12px 0}.panel dt{color:var(--mut)}.panel dd{margin:0}
-.box{background:#f8f9fb;border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0;font-size:13px}
-.tag{font-size:11px;background:#eef0f4;color:var(--mut);padding:2px 6px;border-radius:4px}.tag.live{background:#d9f5e5;color:var(--ok)}
-.note{color:var(--mut);font-size:12px;margin-top:8px}
-dialog{border:1px solid var(--line);border-radius:8px;padding:20px;max-width:520px;width:92%}
-dialog label{display:block;margin:10px 0 4px;font-weight:600;font-size:13px}dialog input,dialog select{width:100%}
-.log{max-height:150px;overflow:auto;font-size:12px;color:var(--mut)}
-@media(max-width:1000px){.wrap,.intro{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+:root{--bg:#f4f2ec;--card:#fffefb;--line:#e2ded3;--tx:#1d2422;--mut:#6b726e;--ac:#0f5c55;--acbg:#e1efec;
+--crit:#b3261e;--high:#c2620a;--med:#a98a00;--ok:#2f7d4f;--sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--sans);background:var(--bg);color:var(--tx)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:14px 32px;border-bottom:1px solid var(--line);background:var(--card)}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{width:30px;height:30px}
+.logo b{font-size:18px;letter-spacing:-.01em;display:block;line-height:1.1}.logo span{color:var(--mut);font-size:12.5px}
+.sp{flex:1}
+.mode{font:12px var(--mono);color:var(--mut);display:flex;align-items:center;gap:6px}
+.mode i{width:7px;height:7px;border-radius:50%;background:var(--med)}.mode.live i{background:var(--ok)}
+.btn{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:6px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{background:#f1efe8}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.p:hover{background:#0b4b45}
+.btn.ic{padding:7px 9px}.btn svg{width:15px;height:15px}
+main{max-width:1320px;margin:0 auto;padding:24px 32px 48px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-bottom:22px;align-items:end}
+.big{font-size:56px;line-height:1;font-weight:500;letter-spacing:-.03em}
+.big small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--mut);margin-left:10px}
+.dist{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:16px 0 10px;background:var(--line)}
+.dist div{min-width:0}
+.legend{display:flex;gap:18px;flex-wrap:wrap}
+.legend button{border:0;background:none;padding:2px 0;cursor:pointer;color:var(--mut);display:flex;gap:7px;align-items:center;border-bottom:2px solid transparent}
+.legend button.on{color:var(--tx);border-bottom-color:var(--ac)}.legend i{width:9px;height:9px;border-radius:2px}.legend b{color:var(--tx);font-weight:600}
+.why p{margin:0 0 6px;font-size:15px}.why{color:#3a423f}
+details summary{cursor:pointer;color:var(--ac);font-weight:500}details ol{margin:8px 0 0;padding-left:18px;color:var(--mut)}details li{margin:3px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input[type=search],.tools select{border:1px solid var(--line);background:var(--card);padding:7px 11px;border-radius:6px}
+.tools input[type=search]{width:260px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 12px;cursor:pointer;color:var(--mut)}.seg button.on{background:var(--acbg);color:var(--ac);font-weight:500}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:500;color:var(--mut);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}th button:hover{color:var(--tx)}
+td{padding:11px 14px;border-bottom:1px solid #efece3;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#faf8f2}tbody tr.sel td{background:var(--acbg)}
+tbody tr td:first-child{border-left:4px solid var(--c,transparent);padding-left:12px}
+.id{font:500 13px var(--mono)}.sub{color:var(--mut);font-size:12.5px}
+.risk{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}.risk i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.flag{display:inline-flex;align-items:center;gap:4px;color:var(--crit);font-size:12px;font-weight:500;margin-left:6px}.flag svg{width:12px;height:12px}
+.num{font-variant-numeric:tabular-nums}
+.src{font:11px var(--mono);color:var(--mut)}.src.live{color:var(--ok)}
+.empty{padding:48px 20px;text-align:center;color:var(--mut)}.empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.panel h2{font-size:18px;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.panel h3{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 6px}
+.panel p{margin:0}.kv{display:grid;grid-template-columns:92px 1fr;gap:5px 10px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;padding-bottom:10px;position:relative;color:var(--mut)}
+.steps li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin:5px 0 0 3px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:7px;top:17px;bottom:-5px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.done{color:var(--tx)}.steps li.done::before{background:var(--ac);border-color:var(--ac)}
+.steps small{grid-column:2;color:var(--mut);font-size:12px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notes{margin-top:10px;font-size:13px}.notes div{padding:6px 0;border-top:1px solid #efece3}.notes time{display:block;color:var(--mut);font-size:11.5px}
+.noteform{display:flex;gap:6px;margin-top:10px}.noteform input{flex:1;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:#fff}
+.hint{color:var(--mut);font-size:13px}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(420px,100%);background:var(--card);box-shadow:-8px 0 30px rgba(0,0,0,.12)}
+dialog::backdrop{background:rgba(29,36,34,.35)}
+dialog form{padding:24px;height:100%;overflow:auto}
+dialog h2{margin:0 0 4px;font-size:18px}
+dialog label{display:block;font-size:12.5px;font-weight:500;margin:14px 0 4px}
+dialog input:not([type=checkbox]),dialog select{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff}
+dialog .chk{display:flex;gap:8px;align-items:center;font-weight:400;margin-top:16px}
+dialog .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:22px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:90vw}
+.toast.show{opacity:1}.toast.err{background:var(--crit)}
+@media(max-width:1050px){.top,.layout{grid-template-columns:1fr}.panel{position:static;max-height:none}header,main{padding-left:16px;padding-right:16px}.tbl{overflow-x:auto}.tools input[type=search]{width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>RescueFlow</h1><small>Delivery discrepancy &amp; order intervention</small></div>
+  <div class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f5c55"/><path d="M8 12l8-4 8 4v9l-8 4-8-4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8 12l8 4 8-4M16 16v9" stroke="#fff" stroke-width="2" fill="none"/></svg>
+    <div><b>RescueFlow</b><span>Orders the courier says arrived, but customers say didn't</span></div>
+  </div>
   <div class="sp"></div>
-  <span id="mode" class="tag"></span>
-  <button id="bAdd">+ Evaluate order</button>
-  <button id="bCfg">Fastn settings</button>
-  <button id="bReset">Reset demo data</button>
+  <div class="mode" id="mode"><i></i><span></span></div>
+  <button class="btn p" id="bAdd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>Evaluate order</button>
+  <button class="btn ic" id="bCfg" aria-label="Settings" title="Fastn settings"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
 </header>
 <main>
-  <section class="intro">
-    <div><h3>The problem</h3><p>A parcel shows “Delivered” in the carrier system, but the customer never received it.</p></div>
-    <div><h3>Why it matters</h3><p>These cases surface only as angry complaints, chargebacks and refunds after the fact.</p></div>
-    <div><h3>How it is detected</h3><p>A Fastn workflow scores every order with deterministic rules: disputed deliveries, overdue shipments, missing tracking, failed or stalled payments.</p></div>
-    <div><h3>What happens next</h3><p>Orders are upserted to Airtable by Order ID; High/Critical ones trigger a Slack alert with a recommended action. Track each case here through investigation.</p></div>
+  <section class="top">
+    <div>
+      <div class="big"><span id="unres">0</span><small>unresolved cases need attention</small></div>
+      <div class="dist" id="dist"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="why">
+      <p>A parcel marked “Delivered” that the customer never received usually surfaces only as a complaint or chargeback. RescueFlow flags these cases early and tracks each one until it is resolved.</p>
+      <details><summary>How it works</summary>
+        <ol><li>An order arrives and is checked against fixed rules: disputed delivery, overdue shipment, missing tracking, failed or stalled payment.</li>
+        <li>Each order is saved to Airtable, matched on Order ID so nothing is duplicated.</li>
+        <li>High and Critical orders send a Slack alert with the reason and a recommended action.</li>
+        <li>Your team works the case here: Open, Investigating, Resolved.</li></ol></details>
+    </div>
   </section>
-  <section class="kpis" id="kpis"></section>
-  <div class="bar">
-    <input id="q" placeholder="Search order, customer, tracking…" size="30">
-    <select id="fInv"><option value="">All investigation statuses</option><option>Open</option><option>Investigating</option><option>Resolved</option></select>
-    <label style="align-self:center"><input type="checkbox" id="fDel"> Delivered-but-disputed only</label>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search orders or customers" aria-label="Search orders">
+    <select id="fInv" aria-label="Investigation status"><option value="">Any investigation status</option><option>Open</option><option>Investigating</option><option>Resolved</option></select>
+    <div class="seg" role="group" aria-label="Order scope"><button id="sAll" class="on">All orders</button><button id="sDel">Delivered, disputed</button></div>
+    <span class="sp"></span>
+    <button class="btn" id="bReset">Reset sample data</button>
   </div>
-  <div class="wrap">
-    <table><thead><tr><th>Order</th><th>Customer</th><th>Value</th><th>Order status</th><th>Risk</th><th>Investigation</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table>
-    <aside class="panel" id="panel"></aside>
+
+  <div class="layout">
+    <div class="tbl"><table>
+      <thead><tr>
+        <th><button data-s="id">Order</button></th><th>Order status</th><th><button data-s="value">Value</button></th>
+        <th><button data-s="age">Order age</button></th><th><button data-s="risk">Risk</button></th><th>Investigation</th><th>Source</th></tr></thead>
+      <tbody id="rows"></tbody></table><div id="empty"></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
 </main>
 
 <dialog id="dAdd"><form method="dialog" id="fAdd">
-  <h2 style="margin-top:0">Evaluate an order</h2>
-  <label>Order ID</label><input name="orderId" required>
-  <label>Customer name</label><input name="customerName" required>
-  <label>Customer email</label><input name="customerEmail" type="email" required>
-  <label>Customer phone</label><input name="customerPhone" required>
-  <label>Order value ($)</label><input name="orderValue" type="number" step="0.01" min="0" required>
-  <label>Order date</label><input name="orderDate" type="date" required>
-  <label>Expected shipment date</label><input name="expectedShipmentDate" type="date" required>
-  <label>Order status</label><select name="orderStatus"><option>Processing</option><option>Shipped</option><option>Fulfilled</option><option>Delivered</option></select>
-  <label>Payment status</label><select name="paymentStatus"><option>Paid</option><option>Pending</option><option>Failed</option></select>
-  <label>Tracking number</label><input name="trackingNumber">
-  <label><input type="checkbox" name="deliveryDisputed" style="width:auto"> Customer reports parcel not received</label>
-  <p class="note">An existing Order ID is updated, never duplicated. If a Fastn webhook is configured, the order is sent to the real workflow.</p>
-  <p style="text-align:right"><button type="button" onclick="dAdd.close()">Cancel</button> <button class="p">Evaluate</button></p>
+  <h2>Evaluate an order</h2><p class="hint">An existing Order ID is updated, not duplicated.</p>
+  <label for="a1">Order ID</label><input id="a1" name="orderId" required placeholder="RF-2001">
+  <label for="a2">Customer name</label><input id="a2" name="customerName" required>
+  <label for="a3">Customer email</label><input id="a3" name="customerEmail" type="email" required>
+  <label for="a4">Customer phone</label><input id="a4" name="customerPhone" required>
+  <label for="a5">Order value ($)</label><input id="a5" name="orderValue" type="number" step="0.01" min="0" required>
+  <label for="a6">Order date</label><input id="a6" name="orderDate" type="date" required>
+  <label for="a7">Expected shipment date</label><input id="a7" name="expectedShipmentDate" type="date" required>
+  <label for="a8">Order status</label><select id="a8" name="orderStatus"><option>Processing</option><option>Shipped</option><option>Fulfilled</option><option>Delivered</option></select>
+  <label for="a9">Payment status</label><select id="a9" name="paymentStatus"><option>Paid</option><option>Pending</option><option>Failed</option></select>
+  <label for="a10">Tracking number (optional)</label><input id="a10" name="trackingNumber">
+  <label class="chk"><input type="checkbox" name="deliveryDisputed"> Customer reports the parcel was not received</label>
+  <div class="foot"><button type="button" class="btn" id="cAdd">Cancel</button><button class="btn p">Evaluate</button></div>
 </form></dialog>
 
 <dialog id="dCfg"><form method="dialog" id="fCfg">
-  <h2 style="margin-top:0">Fastn connection</h2>
-  <p class="note">Optional. Stored only in this browser. Without it the dashboard runs in <b>demo mode</b>: a local copy of the same risk rules runs, and nothing is written to Airtable or Slack.</p>
-  <label>Fastn workflow endpoint URL</label><input name="url" placeholder="https://…">
-  <label>Airtable base ID</label><input name="baseId" placeholder="appXXXXXXXX">
-  <label>Airtable table</label><input name="tableId" placeholder="Orders">
-  <label>Slack channel</label><input name="slackChannel" placeholder="#ops-alerts">
-  <p style="text-align:right"><button type="button" onclick="dCfg.close()">Cancel</button> <button class="p">Save</button></p>
+  <h2>Fastn connection</h2>
+  <p class="hint">Optional. Without an endpoint the dashboard runs on sample data and sends nothing anywhere. Values stay in this browser; Airtable and Slack credentials live in Fastn, not here.</p>
+  <label for="c1">Fastn workflow endpoint URL</label><input id="c1" name="url" placeholder="https://…">
+  <label for="c2">Airtable base ID</label><input id="c2" name="baseId" placeholder="appXXXXXXXXXXXXXX">
+  <label for="c3">Airtable table</label><input id="c3" name="tableId" placeholder="Orders">
+  <label for="c4">Slack channel</label><input id="c4" name="slackChannel" placeholder="#ops-alerts">
+  <div class="foot"><button type="button" class="btn" id="cCfg">Cancel</button><button class="btn p">Save</button></div>
 </form></dialog>
+
+<dialog id="dRst"><form method="dialog">
+  <h2>Reset sample data?</h2><p class="hint">This removes orders you added and all investigation notes, and restores the original sample orders.</p>
+  <div class="foot"><button type="button" class="btn" id="cRst">Cancel</button><button class="btn p" id="okRst">Reset</button></div>
+</form></dialog>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const $=id=>document.getElementById(id), DAY=864e5;
-const KEY="rescueflow.v1", CFG="rescueflow.cfg";
+const KEY="rescueflow.v2", CFG="rescueflow.cfg";
 const iso=d=>new Date(Date.now()+d*DAY).toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // Mirror of the rules in rescueflow-order-intervention.js (keep in sync).
 function evaluate(o){
@@ -111,7 +182,9 @@ function evaluate(o){
   else if(pay==="pending"&&days>=2)r=["Medium Risk","Payment authorization has remained pending for more than 48 hours.","Review payment gateway hold status or notify customer."];
   return {riskLevel:r[0],riskReason:r[1],recommendedAction:r[2]};
 }
-const cls=l=>l.split(" ")[0];
+const LV=["Critical","High Risk","Medium Risk","Normal"], COL={Critical:"var(--crit)","High Risk":"var(--high)","Medium Risk":"var(--med)",Normal:"var(--ok)"};
+const SHORT={Critical:"Critical","High Risk":"High","Medium Risk":"Medium",Normal:"Normal"};
+const mk=(o,src)=>Object.assign({},o,evaluate(o),{source:src,investigation:"Open",notes:[],flaggedAt:new Date().toISOString(),investigatingAt:null,resolvedAt:null});
 const sample=()=>[
  ["RF-1001","Ayesha Khan",129.5,-9,-2,"Delivered","Paid","1Z999AA10123456784",true],
  ["RF-1002","Bilal Ahmed",84,-7,-3,"Delivered","Paid","TCS-778120",true],
@@ -124,68 +197,101 @@ const sample=()=>[
  ["RF-1009","Maryam Noor",149,-5,-1,"Shipped","Paid","1Z999AA10123456790",false],
  ["RF-1010","Faisal Iqbal",95,-1,5,"Processing","Paid","",false]
 ].map(a=>mk({orderId:a[0],customerName:a[1],customerEmail:a[1].split(" ")[0].toLowerCase()+"@example.com",customerPhone:"+92 300 555 01"+a[0].slice(-2),orderValue:a[2],orderDate:iso(a[3]),expectedShipmentDate:iso(a[4]),orderStatus:a[5],paymentStatus:a[6],trackingNumber:a[7],deliveryDisputed:a[8]},"demo"));
-function mk(o,src){return Object.assign({},o,evaluate(o),{source:src,investigation:"Open",notes:[],evaluatedAt:new Date().toISOString()})}
 
-let orders,sel=null,kf="";
+let orders,sel=null,kf="",sortK="risk",sortD=1,scope="all";
 const load=()=>{try{return JSON.parse(localStorage[KEY])}catch{return null}};
 const save=()=>{try{localStorage[KEY]=JSON.stringify(orders)}catch{}};
-const cfg=()=>{try{return JSON.parse(localStorage[CFG])||{}}catch{return {}}};
+const cfg=()=>{try{return JSON.parse(localStorage[CFG])||{}}catch{return{}}};
 orders=load()||sample();
+const open_=o=>o.riskLevel!=="Normal"&&o.investigation!=="Resolved";
+const age=o=>Math.max(0,Math.floor((Date.now()-new Date(o.orderDate))/DAY));
+const fmt=t=>t?new Date(t).toLocaleString([],{dateStyle:"medium",timeStyle:"short"}):"";
+let tt;function toast(m,err){const t=$("toast");t.textContent=m;t.className="toast show"+(err?" err":"");clearTimeout(tt);tt=setTimeout(()=>t.className="toast",3200)}
 
 function render(){
-  const cfgd=cfg(); $("mode").textContent=cfgd.url?"Fastn: live endpoint configured":"Demo mode: sample data, no external calls";
-  $("mode").className="tag"+(cfgd.url?" live":"");
-  const cnt=l=>orders.filter(o=>cls(o.riskLevel)===l).length, unresolved=orders.filter(o=>o.riskLevel!=="Normal"&&o.investigation!=="Resolved").length;
-  const k=[["","All orders",orders.length],["Critical","Critical",cnt("Critical")],["High","High risk",cnt("High")],["Medium","Medium risk",cnt("Medium")],["unres","Unresolved cases",unresolved]];
-  $("kpis").innerHTML=k.map(x=>`<div class="kpi ${kf===x[0]?"on":""}" data-k="${x[0]}"><b>${x[2]}</b><span>${x[1]}</span></div>`).join("");
-  document.querySelectorAll(".kpi").forEach(e=>e.onclick=()=>{kf=kf===e.dataset.k?"":e.dataset.k;render()});
-  const q=$("q").value.toLowerCase(),inv=$("fInv").value,dl=$("fDel").checked;
-  const list=orders.filter(o=>(!kf||(kf==="unres"?o.riskLevel!=="Normal"&&o.investigation!=="Resolved":cls(o.riskLevel)===kf))
-    &&(!inv||o.investigation===inv)&&(!dl||(o.orderStatus==="Delivered"&&o.deliveryDisputed))
-    &&(!q||[o.orderId,o.customerName,o.trackingNumber].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>["Critical","High Risk","Medium Risk","Normal"].indexOf(a.riskLevel)-["Critical","High Risk","Medium Risk","Normal"].indexOf(b.riskLevel));
-  $("rows").innerHTML=list.length?list.map(o=>`<tr data-id="${o.orderId}" class="${sel===o.orderId?"sel":""}"><td><b>${esc(o.orderId)}</b></td><td>${esc(o.customerName)}</td><td>$${Number(o.orderValue).toFixed(2)}</td><td>${o.orderStatus}${o.deliveryDisputed?' <span class="b Critical">disputed</span>':""}</td><td><span class="b ${cls(o.riskLevel)}">${o.riskLevel}</span></td><td>${o.investigation}</td><td><span class="tag ${o.source==="live"?"live":""}">${o.source==="live"?"Live (Fastn)":"Demo"}</span></td></tr>`).join(""):`<tr><td colspan="7" style="text-align:center;color:var(--mut)">No orders match the current filters.</td></tr>`;
-  document.querySelectorAll("#rows tr[data-id]").forEach(r=>r.onclick=()=>{sel=r.dataset.id;render()});
+  const live=!!cfg().url;$("mode").className="mode"+(live?" live":"");$("mode").lastChild.textContent=live?"Fastn endpoint configured":"Sample data · nothing is sent externally";
+  $("unres").textContent=orders.filter(open_).length;
+  const c=Object.fromEntries(LV.map(l=>[l,orders.filter(o=>o.riskLevel===l).length]));
+  $("dist").innerHTML=LV.map(l=>`<div style="flex:${c[l]};background:${COL[l]}" title="${l}: ${c[l]}"></div>`).join("");
+  $("legend").innerHTML=`<button data-k="" class="${kf?"":"on"}"><b>${orders.length}</b> all</button>`+LV.map(l=>`<button data-k="${l}" class="${kf===l?"on":""}"><i style="background:${COL[l]}"></i><b>${c[l]}</b> ${SHORT[l].toLowerCase()}</button>`).join("");
+  document.querySelectorAll("#legend button").forEach(b=>b.onclick=()=>{kf=b.dataset.k;render()});
+  $("sAll").className=scope==="all"?"on":"";$("sDel").className=scope==="del"?"on":"";
+  const q=$("q").value.trim().toLowerCase(),inv=$("fInv").value;
+  const list=orders.filter(o=>(!kf||o.riskLevel===kf)&&(!inv||o.investigation===inv)&&(scope==="all"||(o.orderStatus==="Delivered"&&o.deliveryDisputed))
+    &&(!q||[o.orderId,o.customerName,o.trackingNumber].join(" ").toLowerCase().includes(q)));
+  const key={risk:o=>LV.indexOf(o.riskLevel),value:o=>Number(o.orderValue),age:o=>age(o),id:o=>o.orderId}[sortK];
+  list.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortD||a.orderId.localeCompare(b.orderId)});
+  $("rows").innerHTML=list.map(o=>`<tr data-id="${esc(o.orderId)}" class="${sel===o.orderId?"sel":""}" style="--c:${o.riskLevel==="Normal"?"transparent":COL[o.riskLevel]}" tabindex="0">
+    <td><span class="id">${esc(o.orderId)}</span><div class="sub">${esc(o.customerName)}</div></td>
+    <td>${esc(o.orderStatus)}${o.orderStatus==="Delivered"&&o.deliveryDisputed?'<span class="flag"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1v10h1.2V7.5H9L8 4.2 9 1z"/></svg>Not received</span>':""}</td>
+    <td class="num">$${Number(o.orderValue).toFixed(2)}</td><td class="num">${age(o)}d</td>
+    <td><span class="risk" style="--c:${COL[o.riskLevel]}"><i></i>${SHORT[o.riskLevel]}</span></td>
+    <td>${o.riskLevel==="Normal"?'<span class="sub">n/a</span>':o.investigation}</td>
+    <td><span class="src ${o.source==="live"?"live":""}">${o.source==="live"?"Fastn":"sample"}</span></td></tr>`).join("");
+  $("empty").innerHTML=list.length?"":`<div class="empty"><b>${orders.length?"No orders match these filters":"No orders yet"}</b>${orders.length?"Clear the search or filters to see everything again.":"Use Evaluate order to add one."}</div>`;
+  document.querySelectorAll("#rows tr").forEach(r=>{const go=()=>{sel=r.dataset.id;render()};r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter")go()}});
   panel();
 }
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function steps(o){
+  const s=[["Flagged",o.flaggedAt],["Investigating",o.investigatingAt],["Resolved",o.resolvedAt]];
+  return `<ol class="steps">${s.map(x=>`<li class="${x[1]?"done":""}"><span>${x[0]}</span><small>${x[1]?fmt(x[1]):"Pending"}</small></li>`).join("")}</ol>`;
+}
 function panel(){
   const o=orders.find(x=>x.orderId===sel),p=$("panel");
-  if(!o){p.innerHTML='<p class="note">Select an order to see why it was flagged, the recommended action and to track its investigation.</p>';return}
-  p.innerHTML=`<h2>${esc(o.orderId)} <span class="b ${cls(o.riskLevel)}">${o.riskLevel}</span></h2><span class="tag">${o.source==="live"?"Live (Fastn)":"Sample/demo record"}</span>
-  <div class="box"><b>Why flagged</b><br>${esc(o.riskReason)}</div>
-  <div class="box"><b>Recommended action</b><br>${esc(o.recommendedAction)}</div>
-  <dl><dt>Customer</dt><dd>${esc(o.customerName)}<br>${esc(o.customerEmail)}<br>${esc(o.customerPhone)}</dd>
-  <dt>Value</dt><dd>$${Number(o.orderValue).toFixed(2)}</dd><dt>Ordered</dt><dd>${o.orderDate}</dd><dt>Ship by</dt><dd>${o.expectedShipmentDate}</dd>
-  <dt>Status</dt><dd>${o.orderStatus} / ${o.paymentStatus}</dd><dt>Tracking</dt><dd>${esc(o.trackingNumber)||"<i>none</i>"}</dd>
-  <dt>Slack alert</dt><dd>${o.alert||(o.riskLevel==="Critical"||o.riskLevel==="High Risk"?"Would be sent (workflow)":"Not required")}</dd></dl>
-  ${o.riskLevel==="Normal"?"":`<label>Investigation status</label><select id="iv">${["Open","Investigating","Resolved"].map(s=>`<option ${s===o.investigation?"selected":""}>${s}</option>`).join("")}</select>
-  <div style="margin:8px 0;display:flex;gap:6px"><input id="nt" placeholder="Add investigation note" style="flex:1"><button id="nb">Add</button></div>`}
-  <div class="log">${o.notes.map(n=>`<div>${n}</div>`).join("")}</div>`;
-  if($("iv")){$("iv").onchange=e=>{o.investigation=e.target.value;o.notes.unshift(new Date().toLocaleString()+" — status → "+o.investigation);save();render()};
-   $("nb").onclick=()=>{const v=$("nt").value.trim();if(!v)return;o.notes.unshift(new Date().toLocaleString()+" — "+esc(v));save();render()}}
+  if(!o){p.innerHTML='<p class="hint">Select an order to see why it was flagged, what to do next, and its investigation history.</p>';return}
+  const flagged=o.riskLevel!=="Normal";
+  p.innerHTML=`<h2><span class="id" style="font-size:16px">${esc(o.orderId)}</span><span class="risk" style="--c:${COL[o.riskLevel]};font-size:14px"><i></i>${SHORT[o.riskLevel]}</span></h2>
+  <div class="sub">${o.source==="live"?"Evaluated by Fastn workflow":"Sample record"}</div>
+  <h3>Why it was flagged</h3><p>${esc(o.riskReason)}</p>
+  <h3>Recommended action</h3><p>${esc(o.recommendedAction)}</p>
+  <h3>Order</h3><dl class="kv"><dt>Customer</dt><dd>${esc(o.customerName)}<br><span class="sub">${esc(o.customerEmail)} · ${esc(o.customerPhone)}</span></dd>
+  <dt>Value</dt><dd>$${Number(o.orderValue).toFixed(2)}</dd><dt>Ordered</dt><dd>${esc(o.orderDate)}</dd><dt>Ship by</dt><dd>${esc(o.expectedShipmentDate)}</dd>
+  <dt>Status</dt><dd>${esc(o.orderStatus)} · payment ${esc(o.paymentStatus).toLowerCase()}</dd><dt>Tracking</dt><dd>${o.trackingNumber?`<span class="id">${esc(o.trackingNumber)}</span>`:'<span class="sub">None on record</span>'}</dd>
+  <dt>Slack alert</dt><dd>${o.alert||(o.riskLevel==="Critical"||o.riskLevel==="High Risk"?"Sent by the workflow when live":"Not required")}</dd></dl>
+  ${flagged?`<h3>Investigation</h3>${steps(o)}
+  <div class="act">${o.investigation==="Open"?'<button class="btn p" data-to="Investigating">Start investigation</button>':""}${o.investigation==="Investigating"?'<button class="btn p" data-to="Resolved">Mark resolved</button>':""}${o.investigation!=="Open"?'<button class="btn" data-to="Open">Reopen</button>':""}</div>
+  <form class="noteform" id="nf"><input id="nt" placeholder="Add a note" aria-label="Investigation note" maxlength="300"><button class="btn">Add</button></form>
+  <div class="notes">${o.notes.map(n=>`<div><time>${fmt(n.t)}</time>${esc(n.text)}</div>`).join("")}</div>`
+  :'<h3>Investigation</h3><p class="hint">No investigation needed for this order.</p>'}`;
+  p.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>setInv(o,b.dataset.to));
+  if($("nf"))$("nf").onsubmit=e=>{e.preventDefault();const v=$("nt").value.trim();if(!v)return;o.notes.unshift({t:new Date().toISOString(),text:v});save();render();toast("Note added")};
 }
-["q","fInv","fDel"].forEach(i=>$(i).oninput=render);
+function setInv(o,to){
+  const t=new Date().toISOString();o.investigation=to;
+  if(to==="Open"){o.investigatingAt=null;o.resolvedAt=null}
+  if(to==="Investigating"){o.investigatingAt=o.investigatingAt||t;o.resolvedAt=null}
+  if(to==="Resolved"){o.investigatingAt=o.investigatingAt||t;o.resolvedAt=t}
+  o.notes.unshift({t,text:"Status changed to "+to});save();render();toast(o.orderId+": "+to);
+}
 
-$("bAdd").onclick=()=>{$("fAdd").reset();$("dAdd").showModal()};
-$("bCfg").onclick=()=>{const c=cfg();for(const k of["url","baseId","tableId","slackChannel"])$("fCfg").elements[k].value=c[k]||"";$("dCfg").showModal()};
-$("bReset").onclick=()=>{if(confirm("Reset to the sample data? Your added orders and notes will be cleared.")){orders=sample();sel=null;save();render()}};
-$("fCfg").onsubmit=()=>{const f=$("fCfg").elements;localStorage[CFG]=JSON.stringify({url:f.url.value.trim(),baseId:f.baseId.value.trim(),tableId:f.tableId.value.trim(),slackChannel:f.slackChannel.value.trim()});render()};
-$("fAdd").onsubmit=async()=>{
-  const f=new FormData($("fAdd")),o=Object.fromEntries(f);o.deliveryDisputed=f.has("deliveryDisputed");o.orderValue=Number(o.orderValue);
-  if(new Date(o.expectedShipmentDate)<new Date(o.orderDate)){alert("Expected shipment date is before the order date.");return}
-  const c=cfg();let n=mk(o,"demo");
+["q","fInv"].forEach(i=>$(i).oninput=render);
+$("sAll").onclick=()=>{scope="all";render()};$("sDel").onclick=()=>{scope="del";render()};
+document.querySelectorAll("th [data-s]").forEach(b=>b.onclick=()=>{const k=b.dataset.s;sortD=sortK===k?-sortD:1;sortK=k;render()});
+$("bAdd").onclick=()=>{$("fAdd").reset();$("dAdd").showModal()};$("cAdd").onclick=()=>$("dAdd").close();
+$("bCfg").onclick=()=>{const c=cfg();for(const k of["url","baseId","tableId","slackChannel"])$("fCfg").elements[k].value=c[k]||"";$("dCfg").showModal()};$("cCfg").onclick=()=>$("dCfg").close();
+$("bReset").onclick=()=>$("dRst").showModal();$("cRst").onclick=()=>$("dRst").close();
+$("okRst").onclick=()=>{orders=sample();sel=null;kf="";scope="all";save();render();toast("Sample data restored")};
+$("fCfg").onsubmit=ev=>{ev.preventDefault();const f=$("fCfg").elements,u=f.url.value.trim();
+  if(u&&!/^https?:\/\//i.test(u)){toast("Endpoint must start with http:// or https://",true);return}
+  try{localStorage[CFG]=JSON.stringify({url:u,baseId:f.baseId.value.trim(),tableId:f.tableId.value.trim(),slackChannel:f.slackChannel.value.trim()})}catch{}
+  $("dCfg").close();render();toast(u?"Fastn endpoint saved":"Using sample data")};
+$("fAdd").onsubmit=async ev=>{ev.preventDefault();
+  const f=new FormData($("fAdd")),o=Object.fromEntries(f);o.deliveryDisputed=f.has("deliveryDisputed");o.orderValue=Number(o.orderValue);o.orderId=o.orderId.trim();
+  if(new Date(o.expectedShipmentDate)<new Date(o.orderDate)){toast("Expected shipment date is before the order date",true);return}
+  $("dAdd").close();
+  const c=cfg();let n=mk(o,"demo"),failed=false;
   if(c.url){
-    try{const r=await fetch(c.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({baseId:c.baseId,tableId:c.tableId||"Orders",slackChannel:c.slackChannel,order:o})});
-      if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();const d=j.data||j.output||j;
-      n=Object.assign(n,{riskLevel:d.riskLevel||n.riskLevel,riskReason:d.riskReason||n.riskReason,recommendedAction:d.recommendedAction||n.recommendedAction,source:"live",alert:d.alertSent?"Sent to Slack":"Not sent"});
-    }catch(e){alert("Fastn call failed ("+e.message+"). Saved as a local demo evaluation only.")}
+    if(!c.baseId||!c.slackChannel)toast("Add the Airtable base ID and Slack channel in settings to use the live workflow",true),failed=true;
+    else try{const r=await fetch(c.url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({baseId:c.baseId,tableId:c.tableId||"Orders",slackChannel:c.slackChannel,order:o})});
+      if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json(),d=j.data||j.output||j;
+      if(!d.riskLevel)throw new Error("unexpected response");
+      Object.assign(n,{riskLevel:d.riskLevel,riskReason:d.riskReason||n.riskReason,recommendedAction:d.recommendedAction||n.recommendedAction,source:"live",alert:d.alertSent?"Sent to Slack":"Not sent"});
+    }catch(e){toast("Fastn call failed ("+e.message+"). Saved as a sample evaluation only.",true);failed=true}
   }
   const i=orders.findIndex(x=>x.orderId===n.orderId);
-  if(i>=0){n.investigation=orders[i].investigation;n.notes=orders[i].notes;orders[i]=n}else orders.unshift(n);
-  sel=n.orderId;save();render();
-};
-{const h=new URLSearchParams(location.hash.slice(1));if(h.get("sel"))sel=h.get("sel");if(h.get("f"))kf=h.get("f");if(h.get("dispute"))$("fDel").checked=true}
+  if(i>=0){Object.assign(n,{investigation:orders[i].investigation,notes:orders[i].notes,flaggedAt:orders[i].flaggedAt,investigatingAt:orders[i].investigatingAt,resolvedAt:orders[i].resolvedAt});orders[i]=n}else orders.unshift(n);
+  sel=n.orderId;save();render();if(!failed)toast(i>=0?"Order updated":"Order evaluated: "+SHORT[n.riskLevel])};
+{const h=new URLSearchParams(location.hash.slice(1));if(h.get("sel"))sel=h.get("sel");if(h.get("f"))kf=h.get("f");if(h.get("dispute"))scope="del"}
 render();
 </script>
 </body>

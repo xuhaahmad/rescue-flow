@@ -1,4 +1,4 @@
-# 🚨 RescueFlow
+# RescueFlow
 
 ## Proactive E-Commerce Order Intervention Automation
 
@@ -8,7 +8,7 @@ It evaluates incoming order data, classifies operational risk, maintains an Airt
 
 ---
 
-## 🎯 Problem
+## Problem
 
 E-commerce teams often discover fulfillment problems only after a customer complains.
 
@@ -24,7 +24,7 @@ Manually monitoring every order is inefficient and makes it easy for high-risk c
 
 ---
 
-## 💡 Solution
+## Solution
 
 RescueFlow continuously evaluates order information using deterministic business rules.
 
@@ -51,7 +51,7 @@ This allows the operations team to intervene before the issue escalates.
 
 ---
 
-## ⚙️ Workflow
+## Workflow
 
 Order Input
 ↓
@@ -70,7 +70,7 @@ Normal / Medium Risk → No Alert
 
 ---
 
-## 🧠 Risk Detection Rules
+## Risk Detection Rules
 
 ### Critical
 
@@ -100,7 +100,7 @@ Orders that do not meet the intervention conditions remain Normal.
 
 ---
 
-## 🔗 Integrations
+## Integrations
 
 ### Fastn
 
@@ -120,7 +120,7 @@ Only High Risk and Critical orders generate alerts, preventing unnecessary notif
 
 ---
 
-## 🛡️ Reliability
+## Reliability
 
 RescueFlow includes several safeguards:
 
@@ -135,7 +135,7 @@ Invalid orders are rejected before downstream systems are updated.
 
 ---
 
-## 🧪 Testing
+## Testing
 
 The workflow was tested with multiple scenarios including:
 
@@ -147,7 +147,7 @@ The workflow was tested with multiple scenarios including:
 
 ---
 
-## 🛠️ Technology
+## Technology
 
 - Fastn
 - JavaScript
@@ -156,7 +156,7 @@ The workflow was tested with multiple scenarios including:
 
 ---
 
-## 🚀 Example
+## Example
 
 A paid order remains in Processing after its expected shipment date.
 
@@ -171,7 +171,7 @@ RescueFlow:
 
 ---
 
-## 📊 Dashboard (`dashboard/index.html`)
+## Dashboard (`dashboard/index.html`)
 
 A dependency-free operations dashboard. Open the file in any browser; no build or install.
 
@@ -180,18 +180,18 @@ A dependency-free operations dashboard. Open the file in any browser; no build o
 ![Critical queue](Screenshots/3-critical-queue.png)
 
 - KPI cards (click to filter), search, investigation-status filter, "Delivered-but-disputed only" toggle.
-- Click an order to see why it was flagged, the recommended action, and to move it through **Open → Investigating → Resolved** with notes (saved in the browser).
+- Click an order to see why it was flagged and the recommended action, then move it through **Open → Investigating → Resolved** with a timestamped timeline and notes. Sort by risk, value or age. Everything is saved in the browser (localStorage), not in Airtable.
 - **Evaluate order** form: validates input; an existing Order ID updates the record instead of duplicating it.
 - **Demo vs live:** out of the box it runs in *Demo mode* with 10 sample orders (tagged "Demo"), using a local copy of the same rules. Under **Fastn settings** you can enter your published workflow's endpoint URL, Airtable base ID, table and Slack channel; orders are then POSTed to the real workflow and tagged "Live (Fastn)". Settings stay in your browser; no secrets belong in the page (Airtable/Slack credentials live in Fastn's managed connectors).
 
 > **Not verified:** the Fastn workflow, Airtable and Slack calls need the original Fastn/Airtable/Slack accounts, so they were not executed in this finish pass. The new Delivered-but-disputed rule in `rescueflow-order-intervention.js` was added without changing Airtable fields (it only changes Risk Level/Reason). The dashboard's live-endpoint response parsing assumes the workflow returns the JSON the script returns (`riskLevel`, `alertSent`, …), optionally wrapped in `data`/`output`; check it against your endpoint.
 
-## ▶️ Run
+## Run
 
 1. Fastn: paste `rescueflow-order-intervention.js` into the workflow (Airtable + Slack managed connectors). Input: `baseId`, `tableId` (default `Orders`), `slackChannel`, and `order` fields (`orderId, customerName, customerEmail, customerPhone, orderValue, orderDate, expectedShipmentDate, orderStatus, paymentStatus, trackingNumber?, deliveryDisputed?`).
 2. Dashboard: double-click `dashboard/index.html`.
 
-## 🎬 2-minute demo script
+## 2-minute demo script
 
 **0:00 Problem.** "A courier marks a parcel Delivered. The customer says it never arrived. Nobody notices until the complaint or chargeback."
 **0:20 Detection.** Point at the four intro cards, then the KPI row: "Every order is scored by deterministic rules in a Fastn workflow: disputed deliveries, overdue shipments, missing tracking, failed or stalled payments."
@@ -203,7 +203,7 @@ A dependency-free operations dashboard. Open the file in any browser; no build o
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 Potential future extensions include:
 
@@ -217,7 +217,7 @@ Potential future extensions include:
 
 ---
 
-## 📌 Project
+## Project
 
 **RescueFlow Order Intervention**
 
